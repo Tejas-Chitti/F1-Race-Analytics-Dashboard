@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formula 1 Race Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="header-logo">F1</div>
+        <div>
+          <h1>Race Analytics Dashboard</h1>
+          <p>Real-time Formula 1 data powered by OpenF1</p>
+        </div>
+      </div>
+    </header>
+
+    <div id="toastContainer"></div>
+
+    <div class="container">
+
+      <!-- Session Selector -->
+      <section class="selector-section">
+        <h2>Select Session</h2>
+        <div class="selector-grid">
+          <div class="form-group">
+            <label for="yearSelect">Season</label>
+            <select id="yearSelect">
+              <option value="2026" selected>2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="meetingSelect">Race Weekend</label>
+            <select id="meetingSelect" disabled>
+              <option>Loading races...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sessionSelect">Session</label>
+            <select id="sessionSelect" disabled>
+              <option>Select race weekend first</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>&nbsp;</label>
+            <button id="loadSessionBtn" class="btn-primary btn-full" disabled>
+              Load Data
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Loading indicator -->
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Fetching race data from OpenF1...</p>
+      </div>
+
+      <!-- Dashboard — hidden until data loaded -->
+      <div id="dashboard" class="hidden">
+
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Fastest Lap</div>
+            <div class="stat-value" id="statFastest">—</div>
+            <div class="stat-sub" id="statFastestDriver"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Drivers</div>
+            <div class="stat-value" id="statDrivers">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Laps</div>
+            <div class="stat-value" id="statLaps">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Pit Stops</div>
+            <div class="stat-value" id="statPits">—</div>
+          </div>
+        </div>
+
+        <!-- Best Lap + Tire Charts -->
+        <div class="chart-row">
+          <section class="chart-section">
+            <h2>Best Lap Time by Driver</h2>
+            <div class="chart-canvas-wrapper">
+              <canvas id="lapTimeChart"></canvas>
+            </div>
+          </section>
+          <section class="chart-section">
+            <h2>Tire Compound Distribution</h2>
+            <div class="chart-canvas-wrapper">
+              <canvas id="tireChart"></canvas>
+            </div>
+          </section>
+        </div>
+
+        <!-- Lap Progression Chart (full width) -->
+        <section class="chart-section">
+          <h2>Lap Time Progression — Top 5 Drivers</h2>
+          <div class="chart-canvas-wrapper chart-tall">
+            <canvas id="lapProgressChart"></canvas>
+          </div>
+        </section>
+
+        <!-- Driver Summary Table -->
+        <section class="data-section">
+          <h2>Driver Summary</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pos</th>
+                  <th>Driver</th>
+                  <th>Team</th>
+                  <th>Best Lap</th>
+                  <th>Avg Lap</th>
+                  <th>Pit Stops</th>
+                  <th>Compounds</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
